@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoodtoMusik EQ Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.0/lame.min.js"></script>
+<style>
+  :root{
+    --bg:#0A130E; --forest:#0E1A14; --panel:#12201780; --panel-s:#142219;
+    --panel2:#1B2E22; --cream:#F2EBD9; --cream-dim:#C9C2B0;
+    --teal:#3FBFAE; --teal-dim:#2E8C7E; --gold:#D9A441; --gold-soft:#B98A35;
+    --line:#26382C; --muted:#6E8477;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1100px 700px at 85% -5%, rgba(63,191,174,.10), transparent 60%),
+      radial-gradient(900px 600px at 100% 60%, rgba(217,164,65,.07), transparent 55%),
+      linear-gradient(160deg, #101E16 0%, var(--bg) 60%);
+    color:var(--cream); font-family:'Space Grotesk',system-ui,sans-serif;
+    min-height:100vh;
+  }
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  @media(max-width:880px){.app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}}
+
+  /* ============ sidebar ============ */
+  .side{
+    background:rgba(10,19,14,.7); border-right:1px solid var(--line);
+    padding:22px 16px; display:flex; flex-direction:column; gap:16px;
+    position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  .side::-webkit-scrollbar{width:6px}
+  .side::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:19px}
+  .logo em{font-style:normal;color:var(--gold)}
+  .logomark{display:flex;align-items:flex-end;gap:2px;height:22px}
+  .logomark i{width:3px;background:var(--gold);border-radius:2px;animation:bounce 1.4s ease-in-out infinite}
+  .logomark i:nth-child(1){height:9px;animation-delay:0s}
+  .logomark i:nth-child(2){height:18px;animation-delay:.15s;background:var(--teal)}
+  .logomark i:nth-child(3){height:13px;animation-delay:.3s}
+  .logomark i:nth-child(4){height:20px;animation-delay:.45s;background:var(--teal)}
+  .logomark i:nth-child(5){height:8px;animation-delay:.6s}
+  @keyframes bounce{0%,100%{transform:scaleY(.6)}50%{transform:scaleY(1)}}
+
+  .search{position:relative}
+  .search input{
+    width:100%;background:var(--panel-s);border:1px solid var(--line);color:var(--cream);
+    padding:10px 12px 10px 32px;border-radius:10px;font-family:inherit;font-size:13px;outline:none;
+  }
+  .search input:focus{border-color:var(--teal)}
+  .search:before{content:"\1F50D";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:11px;opacity:.5}
+
+  .sec{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  #lib{list-style:none;display:flex;flex-direction:column;gap:2px}
+  #lib li{display:flex;align-items:center;gap:9px;padding:9px 9px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--cream-dim);border:1px solid transparent}
+  #lib li:hover{background:var(--panel2)}
+  #lib li.active{background:var(--panel2);color:var(--cream);border-color:rgba(63,191,174,.35)}
+  #lib li .ic{flex:none;font-size:12px;opacity:.6}
+  #lib li.active .ic{opacity:1;color:var(--gold)}
+  #lib li .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lib li .d{color:var(--muted);font-size:11px;flex:none;font-variant-numeric:tabular-nums}
+  #lib li .x{flex:none;color:var(--muted);font-size:15px;padding:0 4px;border-radius:5px;opacity:0;transition:.15s}
+  #lib li:hover .x{opacity:1}
+  #lib li .x:hover{color:var(--cream);background:rgba(255,255,255,.08)}
+  /* genre group headers sa library */
+  #lib li.grph{
+    display:flex;align-items:center;gap:7px;padding:11px 8px 4px;margin-top:2px;
+    font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    cursor:pointer;border:none;border-radius:0;
+  }
+  #lib li.grph:first-child{margin-top:0}
+  #lib li.grph:hover{background:transparent;color:var(--cream-dim)}
+  #lib li.grph .caret{font-size:9px;transition:transform .15s;display:inline-block;flex:none}
+  #lib li.grph.col .caret{transform:rotate(-90deg)}
+  #lib li.grph .gname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #lib li.grph .gcount{flex:none;letter-spacing:0;opacity:.6;font-variant-numeric:tabular-nums}
+  @media(max-width:880px){#lib{max-height:260px;overflow-y:auto}}
+  .libempty{font-size:12px;color:var(--muted);padding:8px 4px;line-height:1.5}
+
+  .storage{margin-top:auto;font-size:10.5px;color:var(--muted)}
+  .storage .sbar{height:4px;border-radius:2px;background:var(--panel2);margin-top:5px;overflow:hidden}
+  .storage .sfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));width:0%}
+  .credit{font-size:10.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  .credit b{color:var(--gold-soft)}
+
+  /* ============ main ============ */
+  .main{padding:26px clamp(16px,3vw,36px) 120px;max-width:1060px}
+  .eyebrow{color:var(--teal);font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:clamp(26px,4vw,38px);margin-bottom:4px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+
+  .card{
+    background:linear-gradient(180deg, rgba(20,34,25,.85), rgba(16,27,20,.85));
+    border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;
+    backdrop-filter:blur(4px);
+  }
+  .card h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .card h2 .num{color:var(--gold);font-family:'Fraunces',Georgia,serif;font-size:14px}
+  .card h2 .right{margin-left:auto;display:flex;gap:8px}
+
+  .drop{border:1.5px dashed var(--muted);border-radius:12px;padding:22px 14px;text-align:center;color:var(--cream-dim);cursor:pointer;font-size:13.5px;line-height:1.6;transition:.2s}
+  .drop.hot{border-color:var(--gold);background:rgba(217,164,65,.06)}
+  .drop strong{color:var(--gold)}
+  #fileInput{display:none}
+  .status{font-size:12.5px;color:var(--teal);margin-top:10px;min-height:16px}
+  .status.err{color:#C96A5A}
+
+  /* audition */
+  .aud{display:flex;gap:16px;align-items:flex-start}
+  @media(max-width:640px){.aud{flex-direction:column}}
+  canvas#art{width:120px;height:120px;border-radius:12px;border:1px solid var(--line);flex:none}
+  .audr{flex:1;min-width:0;width:100%}
+  .title{font-family:'Fraunces',Georgia,serif;font-size:clamp(18px,2.6vw,24px);font-weight:600;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fmtline{font-size:11.5px;color:var(--muted);margin-bottom:10px;letter-spacing:.04em}
+  .genrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+  .genrow label{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .genrow select{padding:7px 10px;font-size:12px;border-radius:8px}
+  .ghint{font-size:11px;color:var(--muted);opacity:.85}
+  canvas#wave{width:100%;height:88px;display:block;border-radius:10px;background:#0B1510;border:1px solid var(--line);cursor:pointer}
+  .seekwrap{display:flex;align-items:center;gap:10px;margin-top:10px;font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted)}
+  input[type=range].seek{flex:1;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--panel2);outline:none}
+  input[type=range].seek::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--gold);cursor:pointer}
+  input[type=range].seek::-moz-range-thumb{width:14px;height:14px;border:none;border-radius:50%;background:var(--gold)}
+  .controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .btn{background:var(--panel2);border:1px solid var(--line);color:var(--cream);width:44px;height:44px;border-radius:50%;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.12s;font-family:inherit}
+  .btn:hover{border-color:var(--teal)}
+  .btn:active{transform:scale(.93)}
+  .btn.play{width:58px;height:58px;background:var(--gold);border:none;color:#1A130A;font-size:21px}
+  .btn.play:hover{background:#E5B355}
+  .btn.skip{font-size:10.5px;font-weight:600;letter-spacing:.02em}
+  .volwrap{display:flex;align-items:center;gap:8px;margin-left:auto;color:var(--muted);font-size:14px}
+  input[type=range].vol{width:110px;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--panel2)}
+  input[type=range].vol::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--teal);cursor:pointer}
+  input[type=range].vol::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:var(--teal)}
+
+  /* EQ */
+  .pcats{
+    display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;
+    border-bottom:1px solid var(--line);padding-bottom:10px;
+  }
+  .pcat{
+    background:transparent;border:1px solid transparent;color:var(--muted);
+    font-family:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    padding:7px 11px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap;
+  }
+  .pcat:hover{color:var(--cream-dim);background:var(--panel-s)}
+  .pcat.on{color:var(--gold);background:rgba(217,164,65,.10);border-color:rgba(217,164,65,.30)}
+  .pcat:focus-visible,.chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .phint{font-size:11.5px;color:var(--muted);margin:-6px 0 14px;line-height:1.5}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .chip{background:var(--panel2);border:1px solid var(--line);color:var(--cream-dim);padding:8px 15px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .chip:hover{border-color:var(--gold-soft);color:var(--cream)}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#1A130A;font-weight:500}
+  .chip.mixea.on{background:var(--teal);border-color:var(--teal)}
+  .chip.ghost{border-style:dashed}
+  .eqwrap{display:flex;gap:10px}
+  .scale{display:flex;flex-direction:column;justify-content:space-between;padding:16px 0 22px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;flex:none}
+  .bands{display:flex;gap:4px;justify-content:space-between;flex:1;padding:0}
+  .band{display:flex;flex-direction:column;align-items:center;gap:7px;flex:1;min-width:0}
+  .band .val{font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums;min-height:14px}
+  .fader{-webkit-appearance:none;appearance:none;writing-mode:vertical-lr;direction:rtl;width:30px;height:150px;background:transparent;cursor:pointer;touch-action:none}
+  .fader::-webkit-slider-runnable-track{width:4px;background:linear-gradient(180deg,var(--teal),var(--panel2) 50%,var(--panel2));border-radius:2px}
+  .fader::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #FFF6E0, var(--gold) 55%, var(--gold-soft));box-shadow:0 3px 8px rgba(0,0,0,.55);margin-left:-9px}
+  .fader::-moz-range-track{width:4px;background:var(--panel2);border-radius:2px}
+  .fader::-moz-range-thumb{width:22px;height:22px;border:none;border-radius:50%;background:var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.55)}
+  .band .hz{font-size:10px;color:var(--muted)}
+  @media(max-width:560px){.fader{height:120px}}
+
+  /* mastering preview */
+  .mp{display:grid;grid-template-columns:1fr 300px;gap:16px}
+  @media(max-width:820px){.mp{grid-template-columns:1fr}}
+  canvas#spec{width:100%;height:120px;display:block;border-radius:10px;background:#0B1510;border:1px solid var(--line)}
+  .meters{display:flex;flex-direction:column;gap:10px}
+  .mrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .mbox{background:var(--panel-s);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .mbox .mv{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:600;color:var(--cream)}
+  .mbox .ml{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+  .lvl{background:var(--panel-s);border:1px solid var(--line);border-radius:10px;padding:10px}
+  .lvl .ll{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .lvl .ll b{color:var(--teal);font-size:11px;letter-spacing:0}
+  .lbar{height:7px;border-radius:4px;background:var(--panel2);overflow:hidden}
+  .lfill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal-dim),var(--teal) 70%,var(--gold));transition:width .08s linear}
+  .lscale{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px;font-variant-numeric:tabular-nums}
+
+  /* export bar */
+  .expbar{
+    position:fixed;left:260px;right:0;bottom:0;z-index:50;
+    background:rgba(10,19,14,.92);border-top:1px solid var(--line);backdrop-filter:blur(8px);
+    padding:12px clamp(16px,3vw,36px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  }
+  @media(max-width:880px){.expbar{left:0}}
+  .expbar .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+  .fchip{background:var(--panel-s);border:1px solid var(--line);color:var(--cream-dim);padding:9px 16px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:.15s}
+  .fchip.on{border-color:var(--teal);color:var(--teal);background:rgba(63,191,174,.08)}
+  select,input.fn{background:var(--panel-s);border:1px solid var(--line);color:var(--cream);padding:10px 12px;border-radius:10px;font-family:inherit;font-size:12.5px;outline:none}
+  select:focus,input.fn:focus{border-color:var(--teal)}
+  input.fn{width:200px}
+  .exportBtn{
+    margin-left:auto;background:linear-gradient(135deg,#E5B355,var(--gold));border:none;color:#1A130A;
+    font-weight:700;font-size:13.5px;padding:13px 24px;border-radius:12px;cursor:pointer;font-family:inherit;
+    display:flex;align-items:center;gap:8px;transition:.15s;letter-spacing:.02em;
+  }
+  .exportBtn:hover{filter:brightness(1.08)}
+  .exportBtn:disabled{opacity:.5;cursor:not-allowed}
+  .expmsg{width:100%;font-size:12px;color:var(--teal);min-height:0}
+  .expmsg.err{color:#C96A5A}
+
+  /* ambient waveform art (right side) */
+  #ambient{
+    position:fixed;top:0;right:0;height:100vh;width:min(40vw,600px);
+    z-index:0;pointer-events:none;opacity:.85;
+  }
+  .app,.expbar{position:relative;z-index:1}
+  .expbar{position:fixed}
+  @media(max-width:1180px){#ambient{display:none}}
+</style>
+</head>
+<body>
+<canvas id="ambient"></canvas>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side">
+    <div class="logo"><span class="logomark"><i></i><i></i><i></i><i></i><i></i></span> Moodto<em>Musik</em></div>
+    <div class="search"><input type="text" id="q" placeholder="Search tracks..."></div>
+    <div class="sec"><span>My Library</span><span id="count"></span></div>
+    <ul id="lib"></ul>
+    <div class="libempty" id="libempty">Wala pang saved tracks.<br>I-drop yung kanta sa kanan — auto-save dito, kahit i-refresh hindi mawawala.</div>
+    <div class="storage" id="storage" style="display:none">
+      <span id="storageText"></span>
+      <div class="sbar"><div class="sfill" id="storageFill"></div></div>
+    </div>
+    <div class="credit">EQ Studio &middot; built by <a href="/" style="color:var(--gold-soft)"><b>Dennis Rosales</b></a><br>Runs in your browser. Your tracks stay on your device.</div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="eyebrow">Listen &middot; Tune &middot; Export</div>
+    <h1>Moodto<em>Musik</em> EQ Studio</h1>
+    <div class="sub">Pakinggan sa iba't ibang EQ &rarr; pag nakapili ka na, i-download yung track na naka-bake na yung EQ</div>
+
+    <div class="card">
+      <h2><span class="num">1</span> Upload track</h2>
+      <div class="drop" id="drop">
+        &#9729;&#65039;<br>I-drop dito ang kanta (WAV / MP3 / FLAC)<br><strong>o i-click para pumili</strong> &mdash; auto-save sa library
+      </div>
+      <input type="file" id="fileInput" accept="audio/*" multiple>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="card" id="audCard" style="display:none">
+      <h2><span class="num">2</span> Audition</h2>
+      <div class="aud">
+        <canvas id="art" width="240" height="240"></canvas>
+        <div class="audr">
+          <div class="title" id="title">&mdash;</div>
+          <div class="fmtline" id="fmtline"></div>
+          <div class="genrow">
+            <label for="genre">Genre</label>
+            <select id="genre"></select>
+            <span class="ghint" id="ghint"></span>
+          </div>
+          <canvas id="wave"></canvas>
+          <div class="seekwrap">
+            <span id="cur">0:00</span>
+            <input type="range" class="seek" id="seek" min="0" max="1000" value="0">
+            <span id="dur">0:00</span>
+          </div>
+          <div class="controls">
+            <button class="btn skip" id="back10">&#8634;10</button>
+            <button class="btn play" id="play">&#9654;</button>
+            <button class="btn skip" id="fwd10">10&#8635;</button>
+            <div class="volwrap"><span>&#128266;</span><input type="range" class="vol" id="vol" min="0" max="100" value="90"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="eqCard" style="display:none">
+      <h2><span class="num">3</span> Equalizer
+        <span class="right"><button class="chip ghost" id="resetEq">&#8634; Reset EQ</button></span>
+      </h2>
+      <div class="pcats" id="pcats"></div>
+      <div class="presets" id="presets"></div>
+      <div class="phint" id="phint"></div>
+      <div class="eqwrap">
+        <div class="scale"><span>+12</span><span>0</span><span>-12</span></div>
+        <div class="bands" id="bands"></div>
+      </div>
+    </div>
+
+    <div class="card" id="mpCard" style="display:none">
+      <h2><span class="num">&#9678;</span> Mastering preview
+        <span class="right">
+          <button class="chip on" id="vzBars">&#9647;&#9647; Bars</button>
+          <button class="chip" id="vzWave">&#12336; Wave</button>
+        </span>
+      </h2>
+      <div class="mp">
+        <canvas id="spec"></canvas>
+        <div class="meters">
+          <div class="mrow">
+            <div class="mbox"><div class="mv" id="mLufs">&mdash;</div><div class="ml">LUFS approx</div></div>
+            <div class="mbox"><div class="mv" id="mDr">&mdash;</div><div class="ml">Dyn range LU</div></div>
+            <div class="mbox"><div class="mv" id="mPk">&mdash;</div><div class="ml">Peak dBFS</div></div>
+          </div>
+          <div class="lvl">
+            <div class="ll"><span>Output level</span><b id="lvlDb">-&#8734; dB</b></div>
+            <div class="lbar"><div class="lfill" id="lvlFill"></div></div>
+            <div class="lscale"><span>-60</span><span>-24</span><span>-6</span><span>0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============ EXPORT BAR ============ -->
+<div class="expbar" id="expbar" style="display:none">
+  <span class="lbl">4 &middot; Export</span>
+  <button class="fchip on" data-f="wav">WAV</button>
+  <button class="fchip" data-f="mp3">MP3</button>
+  <select id="quality">
+    <option value="24">24-bit / 48kHz</option>
+    <option value="16">16-bit / 48kHz</option>
+  </select>
+  <input type="text" class="fn" id="fname" placeholder="filename">
+  <button class="exportBtn" id="exportBtn">&#11015; EXPORT / DOWNLOAD</button>
+  <div class="expmsg" id="expmsg"></div>
+</div>
+
+<script>
+const FREQS=[32,64,125,250,500,1000,2000,4000,8000,16000];
+
+/* ============ preset banks, naka-group per genre ============ */
+/*            32   64  125  250  500   1k   2k   4k   8k  16k */
+const GROUPS={
+  "Essentials":{
+    note:"Pang-araw-araw. Simulan dito bago mag-genre tuning.",
+    presets:{
+      "Flat":            [ 0,   0,   0,   0,   0,   0,   0,   0,   0,   0],
+      "Mixea HD":        [ 2.5, 2.5, 2.5, 1.5, 0,   0,   0.5, 1.5, 5,   5],
+      "Bass Boost":      [ 6,   5,   4,   2,   0,   0,   0,   0,   0,   0],
+      "Vocal Clarity":   [-1,  -1,   0,   0,   1.5, 2.5, 3,   2.5, 1,   0],
+      "Air & Sparkle":   [ 0,   0,   0,   0,   0,   0,   1,   2.5, 4.5, 6],
+      "Late Night":      [ 3,   2.5, 1.5, 0,   0,   0.5, 1,   1,   1.5, 2]
+    }
+  },
+  "R&B / Soul":{
+    note:"Mainit na low-end, konting scoop sa low-mid para hindi malabo, silky top para sa vocals.",
+    presets:{
+      "Smooth R&B":      [ 3,   3.5, 2,  -1,  -1.5, 0,   1,   2,   3,   2.5],
+      "Neo-Soul":        [ 2,   2.5, 1.5,-0.5,-1,   0.5, 1.5, 1,   2,   1.5],
+      "Slow Jam":        [ 5,   4.5, 2.5, 0,  -1,  -0.5, 0.5, 1,   1.5, 1]
+    }
+  },
+  "Hip-Hop / Rap":{
+    note:"Kick at 808 muna. Ang Battle Rap ay pang-acapella — pinuputol ang rumble, itinutulak ang diction.",
+    presets:{
+      "Boom Bap":        [ 3,   4,   3,   0.5,-1,  -0.5, 1.5, 2.5, 1.5, 0],
+      "Trap 808":        [ 6,   5.5, 2,  -1,  -2,  -0.5, 1,   2,   3,   2.5],
+      "Battle Rap Vocal":[-3,  -2,   0,   0.5, 2,   3,   3.5, 3,   1.5, 0]
+    }
+  },
+  "Rock":{
+    note:"Punchy kick, controlled na mud sa 250–500, presence sa 2k–4k para sa gitara at snare.",
+    presets:{
+      "Rock":            [ 3,   2.5, 1,  -1,  -1.5, 0.5, 2,   3,   2.5, 1.5],
+      "Classic Rock":    [ 2,   2,   1.5, 0.5,-1,  -0.5, 1.5, 2.5, 2,   1],
+      "Hard / Metal":    [ 4,   3,   0,  -2,  -2.5, 1,   3,   3.5, 3,   2]
+    }
+  },
+  "Alternative / Indie":{
+    note:"Mas open at hangin sa taas. Ang Lo-Fi ay sinasadyang mapurol — parang tape.",
+    presets:{
+      "Indie / Alt":     [ 1.5, 2,   1,  -0.5,-0.5, 0.5, 1.5, 2,   2.5, 2],
+      "Dream Pop":       [ 1,   1.5, 0.5,-1,  -1,   0,   0.5, 1.5, 3.5, 4],
+      "Lo-Fi Tape":      [ 2,   2.5, 2,   1,   0,  -1,  -1.5,-2,  -3,  -4]
+    }
+  },
+  "Reggae / Dub":{
+    note:"Malalim na bass, hollow na mids, matalim na skank guitar sa 4k–8k.",
+    presets:{
+      "Reggae Roots":    [ 4,   4,   2,   0.5,-1,  -1,   0,   1.5, 2,   1],
+      "Dub":             [ 6,   5,   2.5, 0,  -2,  -2,  -1,   0.5, 2,   1.5],
+      "Dancehall":       [ 5,   4.5, 2,  -0.5,-1,   0,   1.5, 2.5, 2,   1]
+    }
+  },
+  "OPM / Acoustic":{
+    note:"Para sa singer-songwriter — kalmadong bass, buhay na mids, kaunting hangin sa dulo.",
+    presets:{
+      "Acoustic Live":   [-1,   0,   1,   1.5, 0.5, 0.5, 1.5, 2,   2.5, 2],
+      "OPM Ballad":      [ 1,   1.5, 1,   0,   0.5, 1.5, 2,   2,   1.5, 1],
+      "Singer-Songwriter":[-2, -1,   0.5, 1,   1,   2,   2.5, 2,   1.5, 1]
+    }
+  }
+};
+// flat lookup: name -> curve
+const PRESETS={};
+Object.values(GROUPS).forEach(g=>Object.assign(PRESETS,g.presets));
+let actx=null,buf=null,filters=[],gainNode=null,analyser=null;
+let fileURL=null,trackName="track",activePreset="Custom",activeId=null;
+let peaks=null;   // waveform peaks cache
+const audio=new Audio();
+const $=id=>document.getElementById(id);
+const fmt=s=>{ if(!isFinite(s)) return '0:00'; const m=Math.floor(s/60),r=Math.floor(s%60); return m+':'+String(r).padStart(2,'0'); };
+
+/* ============ IndexedDB library ============ */
+const DB_NAME="moodtomusik-eqstudio",STORE="tracks";
+let library=[];
+function openDB(){return new Promise((res,rej)=>{
+  const r=indexedDB.open(DB_NAME,1);
+  r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:"id",autoIncrement:true});
+  r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+});}
+async function dbAdd(name,blob){const db=await openDB();return new Promise((res,rej)=>{
+  const tx=db.transaction(STORE,"readwrite");
+  const rq=tx.objectStore(STORE).add({name,blob,genre:null,added:Date.now()});
+  rq.onsuccess=()=>res(rq.result); tx.onerror=()=>rej(tx.error);
+});}
+async function dbSetGenre(id,genre){const db=await openDB();return new Promise((res,rej)=>{
+  const tx=db.transaction(STORE,"readwrite");
+  const os=tx.objectStore(STORE);
+  const rq=os.get(id);
+  rq.onsuccess=()=>{
+    const rec=rq.result; if(!rec){res();return;}
+    rec.genre=genre; os.put(rec);
+  };
+  tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error);
+});}
+async function dbGet(id){const db=await openDB();return new Promise((res,rej)=>{
+  const rq=db.transaction(STORE).objectStore(STORE).get(id);
+  rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error);
+});}
+async function dbAllMeta(){const db=await openDB();return new Promise((res,rej)=>{
+  const rq=db.transaction(STORE).objectStore(STORE).getAll();
+  rq.onsuccess=()=>res(rq.result.map(r=>({id:r.id,name:r.name,size:r.blob.size,genre:r.genre||null})));
+  rq.onerror=()=>rej(rq.error);
+});}
+async function dbDelete(id){const db=await openDB();return new Promise((res,rej)=>{
+  const tx=db.transaction(STORE,"readwrite");
+  tx.objectStore(STORE).delete(id);
+  tx.oncomplete=()=>res(); tx.onerror=()=>rej(tx.error);
+});}
+
+const libEl=$('lib');
+const GENRES=Object.keys(GROUPS).filter(g=>g!=='Essentials');
+const UNSORTED='Unsorted';
+const collapsed=new Set();
+const genreOf=t=>t.genre||UNSORTED;
+
+function makeTrackLi(t){
+  const li=document.createElement('li');
+  li.className=t.id===activeId?'active':'';
+  li.innerHTML=`<span class="ic">${t.id===activeId?'&#9654;':'&#9835;'}</span><span class="t">${t.name}</span><span class="d">${(t.size/1048576).toFixed(1)}MB</span><span class="x" title="Delete">&times;</span>`;
+  li.addEventListener('click',async e=>{
+    if(e.target.classList.contains('x')){
+      await dbDelete(t.id);
+      library=library.filter(x=>x.id!==t.id);
+      if(activeId===t.id){audio.pause();setPlayIcon(false);activeId=null;}
+      renderLib();updateStorage();return;
+    }
+    // i-unlock ang AudioContext habang nasa loob pa ng user gesture —
+    // pagkatapos ng await, hindi na ito gagana sa iOS Safari
+    ensureGraph();
+    if(actx.state==='suspended')actx.resume();
+
+    // pindot sa kasalukuyang tumutugtog na track = play/pause toggle
+    if(t.id===activeId&&fileURL){
+      if(audio.paused){audio.play().then(()=>setPlayIcon(true)).catch(()=>{});}
+      else{audio.pause();setPlayIcon(false);}
+      return;
+    }
+    const row=await dbGet(t.id);
+    if(row) loadBlob(row.name,row.blob,t.id,true);
+  });
+  return li;
+}
+
+function renderLib(){
+  const q=$('q').value.trim().toLowerCase();
+  const shown=library.filter(t=>!q||t.name.toLowerCase().includes(q));
+  $('count').textContent=library.length||"";
+  $('libempty').style.display=library.length?'none':'block';
+  libEl.innerHTML='';
+  [...GENRES,UNSORTED].forEach(g=>{
+    const items=shown.filter(t=>genreOf(t)===g);
+    if(!items.length)return;
+    const isCol=collapsed.has(g);
+    const h=document.createElement('li');
+    h.className='grph'+(isCol?' col':'');
+    h.innerHTML=`<span class="caret">&#9662;</span><span class="gname">${g}</span><span class="gcount">${items.length}</span>`;
+    h.addEventListener('click',()=>{isCol?collapsed.delete(g):collapsed.add(g);renderLib();});
+    libEl.appendChild(h);
+    if(!isCol) items.forEach(t=>libEl.appendChild(makeTrackLi(t)));
+  });
+}
+$('q').addEventListener('input',renderLib);
+async function updateStorage(){
+  if(!navigator.storage||!navigator.storage.estimate) return;
+  try{
+    const {usage,quota}=await navigator.storage.estimate();
+    const el=$('storage');
+    if(!usage){el.style.display='none';return;}
+    el.style.display='block';
+    const gb=n=>(n/1073741824).toFixed(2);
+    $('storageText').textContent=`Storage: ${gb(usage)} GB / ${gb(quota)} GB`;
+    $('storageFill').style.width=Math.min(100,usage/quota*100)+"%";
+  }catch(e){}
+}
+(async function boot(){
+  try{
+    library=await dbAllMeta(); renderLib(); updateStorage();
+    if(navigator.storage&&navigator.storage.persist) navigator.storage.persist();
+  }catch(e){console.warn(e);}
+})();
+
+/* ============ genre tagging ============ */
+const genreSel=$('genre');
+[UNSORTED,...GENRES].forEach(g=>{
+  const o=document.createElement('option');
+  o.value=g;o.textContent=g;genreSel.appendChild(o);
+});
+function currentTrack(){return library.find(t=>t.id===activeId)||null;}
+async function tagTrack(id,genre){
+  const t=library.find(x=>x.id===id); if(!t)return;
+  const val=genre===UNSORTED?null:genre;
+  if(t.genre===val)return;
+  t.genre=val;
+  collapsed.delete(genre);
+  await dbSetGenre(id,val);
+  renderLib();
+}
+function syncGenreUI(){
+  const t=currentTrack();
+  genreSel.value=t?genreOf(t):UNSORTED;
+  genreSel.disabled=!t;
+  $('ghint').textContent=t&&t.genre
+    ? 'Naka-group sa library. Autoplay ay mananatili sa '+t.genre+'.'
+    : 'Pumili ng genre preset sa baba — auto-tag ito.';
+}
+genreSel.addEventListener('change',async ()=>{
+  if(activeId==null)return;
+  await tagTrack(activeId,genreSel.value);
+  if(genreSel.value!==UNSORTED) switchCat(genreSel.value);
+  syncGenreUI();
+});
+function switchCat(cat){
+  if(!GROUPS[cat]||cat===activeCat)return;
+  activeCat=cat;
+  pcatsEl.querySelectorAll('.pcat').forEach(x=>x.classList.toggle('on',x.textContent===cat));
+  renderPresets();
+}
+
+/* ============ load ============ */
+const drop=$('drop'),fileInput=$('fileInput');
+drop.addEventListener('click',()=>fileInput.click());
+['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('hot');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('hot');}));
+drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
+fileInput.addEventListener('change',e=>{addFiles(e.target.files);fileInput.value='';});
+
+async function addFiles(fileList){
+  const files=[...fileList].filter(f=>f.type.startsWith('audio')||/\.(wav|mp3|flac|m4a|ogg|aac)$/i.test(f.name));
+  let lastId=null,lastFile=null;
+  for(const f of files){
+    try{
+      const id=await dbAdd(f.name,f);
+      library.push({id,name:f.name,size:f.size,genre:null});
+      lastId=id;lastFile=f;
+    }catch(e){
+      $('status').className='status err';
+      $('status').textContent='Puno na ang storage — hindi na-save si "'+f.name+'". Mag-delete muna o gumamit ng MP3.';
+    }
+  }
+  renderLib();updateStorage();
+  if(lastFile) loadBlob(lastFile.name,lastFile,lastId);
+}
+
+async function loadBlob(fname,blob,id,autoplay=false){
+  audio.pause();setPlayIcon(false);
+  $('status').className='status';
+  $('status').textContent='Dine-decode...';
+  try{
+    const dctx=new (window.AudioContext||window.webkitAudioContext)();
+    buf=await dctx.decodeAudioData(await blob.arrayBuffer());
+    dctx.close();
+    if(fileURL) URL.revokeObjectURL(fileURL);
+    fileURL=URL.createObjectURL(blob);
+    audio.src=fileURL;
+    trackName=fname.replace(/\.[^.]+$/,'');
+    activeId=id??null;
+    $('title').textContent=trackName;
+    const ext=(fname.match(/\.([^.]+)$/)||[,'audio'])[1].toUpperCase();
+    $('fmtline').textContent=`${ext} · ${(buf.sampleRate/1000).toFixed(0)}kHz · ${buf.numberOfChannels===2?'Stereo':'Mono'} · ${fmt(buf.duration)}`;
+    $('fname').value=trackName.toLowerCase().replace(/[^a-z0-9]+/g,'_');
+    ['audCard','eqCard','mpCard'].forEach(x=>$(x).style.display='block');
+    $('expbar').style.display='flex';
+    $('status').textContent=`Loaded: ${fname}`;
+    buildPeaks(); drawArt(); requestAnimationFrame(()=>sizeWave()); analyzeStats();
+    syncGenreUI();
+    const t=currentTrack();
+    if(t&&t.genre) switchCat(t.genre);
+    renderLib();
+    if(autoplay) startPlayback();
+  }catch(err){
+    $('status').className='status err';
+    $('status').textContent='Hindi ma-decode yung file. Try mo WAV o MP3.';
+    console.error(err);
+  }
+}
+
+/* ============ album art placeholder ============ */
+function drawArt(){
+  const c=$('art'),x=c.getContext('2d'),S=c.width;
+  const g=x.createLinearGradient(0,0,S,S);
+  g.addColorStop(0,'#16281E');g.addColorStop(.6,'#0E1A14');g.addColorStop(1,'#1B2E22');
+  x.fillStyle=g;x.fillRect(0,0,S,S);
+  // waveform ring
+  x.strokeStyle='rgba(63,191,174,.5)';x.lineWidth=3;
+  x.beginPath();x.arc(S/2,S/2-10,S/4,0,Math.PI*2);x.stroke();
+  x.strokeStyle='rgba(217,164,65,.8)';x.lineWidth=2.5;
+  x.beginPath();
+  for(let i=0;i<=60;i++){
+    const a=i/60*Math.PI*2, r=S/4 + Math.sin(i*1.7)*7;
+    const px=S/2+Math.cos(a)*r, py=S/2-10+Math.sin(a)*r;
+    i?x.lineTo(px,py):x.moveTo(px,py);
+  }
+  x.closePath();x.stroke();
+  // initials
+  const init=trackName.split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+  x.fillStyle='#F2EBD9';x.font='700 34px Fraunces, Georgia, serif';
+  x.textAlign='center';x.textBaseline='middle';
+  x.fillText(init,S/2,S/2-10);
+  x.fillStyle='rgba(201,194,176,.7)';x.font='500 13px Space Grotesk, sans-serif';
+  x.fillText('MOODTOMUSIK',S/2,S-24);
+}
+
+/* ============ waveform ============ */
+const wave=$('wave'),wx=wave.getContext('2d');
+function buildPeaks(){
+  const N=1200;
+  const d=buf.getChannelData(0);
+  const step=Math.max(1,Math.floor(d.length/N));
+  peaks=new Float32Array(N);
+  for(let i=0;i<N;i++){
+    let m=0;const a=i*step,b=Math.min(a+step,d.length);
+    for(let k=a;k<b;k+=8){const v=Math.abs(d[k]);if(v>m)m=v;}
+    peaks[i]=m;
+  }
+}
+function sizeWave(){
+  wave.width=wave.clientWidth*devicePixelRatio;
+  wave.height=wave.clientHeight*devicePixelRatio;
+  if(wave.width===0){ setTimeout(sizeWave,60); return; }  // layout hindi pa ready
+  drawWave();
+}
+window.addEventListener('resize',sizeWave);
+function drawWave(){
+  if(!peaks)return;
+  const W=wave.width,H=wave.height,N=peaks.length;
+  wx.clearRect(0,0,W,H);
+  const prog=audio.duration?audio.currentTime/audio.duration:0;
+  const bw2=W/N;
+  for(let i=0;i<N;i++){
+    const h=Math.max(2,peaks[i]*H*.92);
+    wx.fillStyle= i/N<prog ? '#D9A441' : '#2E8C7E';
+    wx.fillRect(i*bw2,(H-h)/2,Math.max(1,bw2*.8),h);
+  }
+  if(prog>0){wx.fillStyle='#F2EBD9';wx.fillRect(prog*W-1,0,2,H);}
+}
+
+/* color ladder: tumataas yung level, nag-iiba yung kulay */
+function vizColor(v){
+  if(v<0.22) return '#17453C';
+  if(v<0.40) return '#2E8C7E';
+  if(v<0.58) return '#3FBFAE';
+  if(v<0.74) return '#D9A441';
+  if(v<0.88) return '#E2703A';
+  return '#E14B4B';
+}
+wave.addEventListener('click',e=>{
+  if(!audio.duration)return;
+  const r=wave.getBoundingClientRect();
+  audio.currentTime=(e.clientX-r.left)/r.width*audio.duration;
+  drawWave();
+});
+
+/* ============ graph ============ */
+function ensureGraph(){
+  if(actx)return;
+  actx=new (window.AudioContext||window.webkitAudioContext)();
+  const src=actx.createMediaElementSource(audio);
+  let prev=src;
+  FREQS.forEach((f,i)=>{
+    const b=actx.createBiquadFilter();
+    b.type=i===0?"lowshelf":i===FREQS.length-1?"highshelf":"peaking";
+    if(b.type==="peaking")b.Q.value=1;
+    b.frequency.value=f;b.gain.value=+$('f'+i).value;
+    prev.connect(b);prev=b;filters.push(b);
+  });
+  gainNode=actx.createGain();
+  gainNode.gain.value=$('vol').value/100;
+  analyser=actx.createAnalyser();
+  analyser.fftSize=2048;analyser.smoothingTimeConstant=.82;
+  prev.connect(gainNode);gainNode.connect(analyser);analyser.connect(actx.destination);
+  loop();
+}
+
+/* ============ transport ============ */
+function setPlayIcon(p){$('play').innerHTML=p?'&#10073;&#10073;':'&#9654;';}
+function startPlayback(){
+  if(!fileURL)return;
+  ensureGraph();
+  if(actx.state==='suspended')actx.resume();
+  audio.play().then(()=>setPlayIcon(true)).catch(err=>{
+    setPlayIcon(false);
+    console.warn('Na-block ang playback:',err);
+  });
+}
+$('play').addEventListener('click',()=>{
+  if(!fileURL)return;
+  if(audio.paused){startPlayback();}
+  else{audio.pause();setPlayIcon(false);}
+});
+$('back10').addEventListener('click',()=>{if(audio.duration){audio.currentTime=Math.max(0,audio.currentTime-10);drawWave();}});
+$('fwd10').addEventListener('click',()=>{if(audio.duration){audio.currentTime=Math.min(audio.duration,audio.currentTime+10);drawWave();}});
+audio.addEventListener('ended',async ()=>{
+  // autoplay: manatili sa loob ng parehong genre group
+  setPlayIcon(false);
+  if(!library.length||activeId==null)return;
+  const cur=currentTrack(); if(!cur)return;
+  let pool=library.filter(t=>genreOf(t)===genreOf(cur));
+  if(pool.length<2) pool=library;               // mag-isa sa genre → buong library
+  if(pool.length<2) return;                     // isa lang talaga, huwag i-loop
+  const idx=pool.findIndex(t=>t.id===activeId);
+  const next=pool[(idx+1)%pool.length];
+  try{
+    const row=await dbGet(next.id);
+    if(!row)return;
+    await loadBlob(row.name,row.blob,next.id,true);
+  }catch(e){console.warn('autoplay next failed',e);}
+});
+audio.addEventListener('play',()=>setPlayIcon(true));
+audio.addEventListener('pause',()=>setPlayIcon(false));
+audio.addEventListener('loadedmetadata',()=>$('dur').textContent=fmt(audio.duration));
+const seek=$('seek');let seeking=false;
+audio.addEventListener('timeupdate',()=>{
+  if(seeking||!audio.duration)return;
+  seek.value=(audio.currentTime/audio.duration)*1000;
+  $('cur').textContent=fmt(audio.currentTime);
+});
+seek.addEventListener('input',()=>{seeking=true;});
+seek.addEventListener('change',()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seeking=false;drawWave();});
+$('vol').addEventListener('input',e=>{if(gainNode)gainNode.gain.value=e.target.value/100;else audio.volume=e.target.value/100;});
+
+/* ============ EQ UI ============ */
+const bandsEl=$('bands');
+FREQS.forEach((f,i)=>{
+  const div=document.createElement('div');
+  div.className='band';
+  div.innerHTML=`<span class="val" id="v${i}">0</span>
+    <input type="range" class="fader" id="f${i}" min="-12" max="12" step="0.5" value="0">
+    <span class="hz">${f>=1000?(f/1000)+'k':f} Hz</span>`;
+  bandsEl.appendChild(div);
+  div.querySelector('input').addEventListener('input',e=>{
+    const g=+e.target.value;
+    $('v'+i).textContent=(g>0?'+':'')+g;
+    if(filters[i])filters[i].gain.value=g;
+    activePreset="Custom";clearChips();
+  });
+});
+const presetsEl=$('presets'),pcatsEl=$('pcats');
+let activeCat=Object.keys(GROUPS)[0];
+
+Object.keys(GROUPS).forEach(cat=>{
+  const t=document.createElement('button');
+  t.className='pcat'+(cat===activeCat?' on':'');
+  t.textContent=cat;
+  t.addEventListener('click',()=>{
+    activeCat=cat;
+    pcatsEl.querySelectorAll('.pcat').forEach(x=>x.classList.toggle('on',x.textContent===cat));
+    renderPresets();
+  });
+  pcatsEl.appendChild(t);
+});
+
+function renderPresets(){
+  const g=GROUPS[activeCat];
+  presetsEl.innerHTML='';
+  Object.keys(g.presets).forEach(name=>{
+    const b=document.createElement('button');
+    b.className='chip'+(name==='Mixea HD'?' mixea':'')+(name===activePreset?' on':'');
+    b.textContent=name;
+    b.addEventListener('click',async ()=>{
+      applyPreset(name);clearChips();b.classList.add('on');
+      if(activeCat!=='Essentials'&&activeId!=null){
+        await tagTrack(activeId,activeCat);
+        syncGenreUI();
+      }
+    });
+    presetsEl.appendChild(b);
+  });
+  $('phint').textContent=g.note;
+}
+renderPresets();
+
+function applyPreset(name){
+  PRESETS[name].forEach((g,i)=>{
+    $('f'+i).value=g;
+    $('v'+i).textContent=(g>0?'+':'')+g;
+    if(filters[i])filters[i].gain.value=g;
+  });
+  activePreset=name;
+}
+function clearChips(){document.querySelectorAll('.presets .chip').forEach(c=>c.classList.remove('on'));}
+$('resetEq').addEventListener('click',()=>{
+  applyPreset("Flat");clearChips();activePreset="Flat";
+  if(activeCat==='Essentials') renderPresets();
+});
+
+/* ============ stats (approx) ============ */
+function analyzeStats(){
+  // approx integrated loudness (RMS-based, hindi full K-weighted — approx lang)
+  const d=buf.getChannelData(0), sr=buf.sampleRate;
+  const block=Math.floor(sr*0.4), hop=Math.floor(block/2);
+  const loud=[];
+  for(let a=0;a+block<=d.length;a+=hop){
+    let s=0;for(let k=a;k<a+block;k+=6)s+=d[k]*d[k];
+    const ms=s/((block)/6);
+    if(ms>1e-8) loud.push(10*Math.log10(ms));
+  }
+  loud.sort((a,b)=>a-b);
+  const mean=loud.reduce((a,b)=>a+b,0)/(loud.length||1);
+  const lufs=(mean-0.7).toFixed(1);
+  const p=(q)=>loud[Math.floor(q*(loud.length-1))]||0;
+  const dr=(p(.95)-p(.10)).toFixed(1);
+  let peak=0;
+  for(let c=0;c<buf.numberOfChannels;c++){
+    const ch=buf.getChannelData(c);
+    for(let i=0;i<ch.length;i+=4){const v=Math.abs(ch[i]);if(v>peak)peak=v;}
+  }
+  $('mLufs').textContent=lufs;
+  $('mDr').textContent=dr;
+  $('mPk').textContent=(20*Math.log10(Math.max(peak,1e-6))).toFixed(1);
+}
+
+/* ============ spectrum + level loop ============ */
+const spec=$('spec'),sx=spec.getContext('2d');
+function sizeSpec(){spec.width=spec.clientWidth*devicePixelRatio;spec.height=spec.clientHeight*devicePixelRatio;}
+window.addEventListener('resize',sizeSpec);sizeSpec();
+let lvlSmooth=0;
+function loop(){
+  requestAnimationFrame(loop);
+  if(!analyser)return;
+  // spectrum
+  const n=analyser.frequencyBinCount,data=new Uint8Array(n);
+  analyser.getByteFrequencyData(data);
+  const W=spec.width,H=spec.height,bars=64,bw=W/bars;
+  sx.clearRect(0,0,W,H);
+  for(let b=0;b<bars;b++){
+    const s=Math.floor(Math.pow(b/bars,2)*n*.72);
+    const e=Math.max(s+1,Math.floor(Math.pow((b+1)/bars,2)*n*.72));
+    let sum=0;for(let k=s;k<e;k++)sum+=data[k];
+    const v=(sum/(e-s))/255,h=v*H*.92;
+    const g=sx.createLinearGradient(0,H,0,H-h);
+    g.addColorStop(0,'#2E8C7E');g.addColorStop(.7,'#3FBFAE');g.addColorStop(1,'#D9A441');
+    sx.fillStyle=g;sx.fillRect(b*bw+1,H-h,bw-2,h);
+  }
+  // level
+  const td=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(td);
+  let s2=0;for(let i=0;i<td.length;i+=4){const v=(td[i]-128)/128;s2+=v*v;}
+  const rms=Math.sqrt(s2/(td.length/4));
+  const db=20*Math.log10(Math.max(rms,1e-5));
+  lvlSmooth=lvlSmooth*0.8+db*0.2;
+  const pct=Math.max(0,Math.min(100,(lvlSmooth+60)/60*100));
+  $('lvlFill').style.width=pct+'%';
+  $('lvlDb').textContent=(lvlSmooth<=-59?'-∞':lvlSmooth.toFixed(1))+' dB';
+  if(!audio.paused)drawWave();
+}
+
+/* ============ export ============ */
+let expFormat='wav';
+document.querySelectorAll('.fchip').forEach(c=>{
+  c.addEventListener('click',()=>{
+    document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));
+    c.classList.add('on');expFormat=c.dataset.f;
+    $('quality').innerHTML= expFormat==='wav'
+      ? '<option value="24">24-bit / 48kHz</option><option value="16">16-bit / 48kHz</option>'
+      : '<option value="320">320 kbps</option><option value="192">192 kbps</option>';
+  });
+});
+$('exportBtn').addEventListener('click',async()=>{
+  if(!buf)return;
+  audio.pause();setPlayIcon(false);
+  const btn=$('exportBtn');btn.disabled=true;
+  $('expmsg').className='expmsg';
+  $('expmsg').textContent='Nire-render yung EQ sa buong kanta...';
+  await new Promise(r=>setTimeout(r,50));
+  try{
+    const gains=FREQS.map((_,i)=>+$('f'+i).value);
+    const octx=new OfflineAudioContext(2,buf.length,buf.sampleRate);
+    const src=octx.createBufferSource();src.buffer=buf;
+    let prev=src;
+    FREQS.forEach((f,i)=>{
+      const b=octx.createBiquadFilter();
+      b.type=i===0?"lowshelf":i===FREQS.length-1?"highshelf":"peaking";
+      if(b.type==="peaking")b.Q.value=1;
+      b.frequency.value=f;b.gain.value=gains[i];
+      prev.connect(b);prev=b;
+    });
+    prev.connect(octx.destination);
+    src.start();
+    const rendered=await octx.startRendering();
+    $('expmsg').textContent='Peak check + encoding...';
+    await new Promise(r=>setTimeout(r,30));
+
+    const L0=rendered.getChannelData(0),R0=rendered.numberOfChannels>1?rendered.getChannelData(1):L0;
+    let peak=0;
+    for(let i=0;i<L0.length;i+=2){const a=Math.abs(L0[i]),b=Math.abs(R0[i]);if(a>peak)peak=a;if(b>peak)peak=b;}
+    const ceil=Math.pow(10,-1/20);
+    const scale=peak>ceil?ceil/peak:1;
+    const L=new Float32Array(L0.length),R=new Float32Array(R0.length);
+    for(let i=0;i<L0.length;i++){L[i]=L0[i]*scale;R[i]=R0[i]*scale;}
+
+    const preset=activePreset.toLowerCase().replace(/[^a-z0-9]+/g,'');
+    const base=($('fname').value.trim()||'track')+'_'+(preset||'custom');
+    const qv=$('quality').value;
+    let blob,ext;
+    if(expFormat==='mp3'&&window.lamejs){
+      blob=encodeMP3(L,R,rendered.sampleRate,+qv);ext='.mp3';
+    }else if(expFormat==='mp3'){
+      blob=encodeWAV24(L,R,rendered.sampleRate,16);ext='.wav';
+      $('expmsg').textContent='MP3 encoder hindi na-load — WAV muna.';
+    }else{
+      blob=encodeWAV24(L,R,rendered.sampleRate,+qv);ext='.wav';
+    }
+    dl(blob,base+ext);
+    $('expmsg').textContent='Downloaded: '+base+ext+' ('+(blob.size/1048576).toFixed(1)+' MB)'
+      +(scale<1?' · binaba ng '+(20*Math.log10(scale)).toFixed(1)+' dB para hindi mag-clip':'');
+  }catch(err){
+    $('expmsg').className='expmsg err';
+    $('expmsg').textContent='May error sa render. Refresh tapos try ulit.';
+    console.error(err);
+  }
+  btn.disabled=false;
+});
+
+function encodeMP3(l,r,sr,kbps){
+  const f2=f=>{const o=new Int16Array(f.length);for(let i=0;i<f.length;i++){const s=Math.max(-1,Math.min(1,f[i]));o[i]=s<0?s*32768:s*32767;}return o;};
+  const enc=new lamejs.Mp3Encoder(2,sr,kbps);
+  const L=f2(l),R=f2(r),chunks=[],block=1152;
+  for(let i=0;i<L.length;i+=block){
+    const d=enc.encodeBuffer(L.subarray(i,i+block),R.subarray(i,i+block));
+    if(d.length)chunks.push(d);
+  }
+  const end=enc.flush();if(end.length)chunks.push(end);
+  return new Blob(chunks,{type:'audio/mpeg'});
+}
+function encodeWAV24(l,r,sr,bits){
+  const n=l.length,bps=bits/8,ba=bps*2,bytes=44+n*ba;
+  const ab=new ArrayBuffer(bytes),v=new DataView(ab);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');v.setUint32(4,bytes-8,true);ws(8,'WAVE');ws(12,'fmt ');
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*ba,true);v.setUint16(32,ba,true);v.setUint16(34,bits,true);
+  ws(36,'data');v.setUint32(40,n*ba,true);
+  let o=44;
+  if(bits===16){
+    for(let i=0;i<n;i++){
+      let a=Math.max(-1,Math.min(1,l[i])),b=Math.max(-1,Math.min(1,r[i]));
+      v.setInt16(o,a<0?a*32768:a*32767,true);
+      v.setInt16(o+2,b<0?b*32768:b*32767,true);
+      o+=4;
+    }
+  }else{
+    const w24=(off,x)=>{
+      let s=Math.round(Math.max(-1,Math.min(1,x))*8388607);
+      if(s<0)s+=16777216;
+      v.setUint8(off,s&255);v.setUint8(off+1,(s>>8)&255);v.setUint8(off+2,(s>>16)&255);
+    };
+    for(let i=0;i<n;i++){w24(o,l[i]);w24(o+3,r[i]);o+=6;}
+  }
+  return new Blob([ab],{type:'audio/wav'});
+}
+function dl(blob,fname){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=fname;
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);
+}
+
+/* ============ ambient viz (right side): Bars o Wave ============ */
+let ambStyle='bars';
+$('vzBars').addEventListener('click',()=>{ambStyle='bars';$('vzBars').classList.add('on');$('vzWave').classList.remove('on');});
+$('vzWave').addEventListener('click',()=>{ambStyle='wave';$('vzWave').classList.add('on');$('vzBars').classList.remove('on');});
+const amb=$('ambient');
+if(amb){
+  const ax=amb.getContext('2d');
+  function sizeAmb(){amb.width=amb.clientWidth*devicePixelRatio;amb.height=amb.clientHeight*devicePixelRatio;}
+  window.addEventListener('resize',sizeAmb);sizeAmb();
+  let t=0;
+  const NBARS=44;
+  const smooth=new Float32Array(NBARS);   // per-bar smoothing para malambot yung talbog
+  (function ambLoop(){
+    requestAnimationFrame(ambLoop);
+    if(amb.clientWidth===0)return;
+    t+=0.012;
+    const W=amb.width,H=amb.height;
+    ax.clearRect(0,0,W,H);
+    const playing=analyser&&!audio.paused;
+    const energy=playing
+      ? Math.max(0.15,Math.min(1,(lvlSmooth+50)/40))
+      : 0.22+Math.sin(t*0.8)*0.06;
+    // ambient glow, umiinit kasabay ng music
+    const glow=ax.createRadialGradient(W*0.55,H*0.5,H*0.06,W*0.55,H*0.5,H*0.8);
+    glow.addColorStop(0,'rgba(63,191,174,'+(0.05+energy*0.10)+')');
+    glow.addColorStop(1,'rgba(63,191,174,0)');
+    ax.fillStyle=glow;ax.fillRect(0,0,W,H);
+
+    const pad=14*devicePixelRatio;
+
+    if(ambStyle==='wave'){
+      // ===== WAVE: Vizzy-style filled waveform band =====
+      const midY=H*0.5;
+      const amp=H*0.16*(playing?(0.5+energy*1.4):(0.35+energy*0.5));
+      let pts;
+      const NP=120;
+      if(playing){
+        const td=new Uint8Array(analyser.fftSize);
+        analyser.getByteTimeDomainData(td);
+        const stride=Math.floor(td.length/NP);
+        pts=Array.from({length:NP+1},(_,i)=>Math.abs((td[Math.min(td.length-1,i*stride)]-128)/128));
+      }else{
+        pts=Array.from({length:NP+1},(_,i)=>0.18+0.14*Math.abs(Math.sin(i*0.32+t*1.4)));
+      }
+      const g=ax.createLinearGradient(0,midY-amp,0,midY+amp);
+      g.addColorStop(0,'#D9A441');g.addColorStop(.5,'#3FBFAE');g.addColorStop(1,'#D9A441');
+      ax.globalAlpha=playing?0.75:0.3;
+      ax.fillStyle=g;
+      ax.beginPath();
+      for(let i=0;i<=NP;i++){
+        const x=pad+(i/NP)*(W-pad*2);
+        const y=midY-Math.max(2,pts[i]*amp);
+        i?ax.lineTo(x,y):ax.moveTo(x,y);
+      }
+      for(let i=NP;i>=0;i--){
+        const x=pad+(i/NP)*(W-pad*2);
+        ax.lineTo(x,midY+Math.max(2,pts[i]*amp));
+      }
+      ax.closePath();ax.fill();
+      // center hairline
+      ax.globalAlpha=playing?0.85:0.35;
+      ax.fillStyle='#F2EBD9';
+      ax.fillRect(pad,midY-1,W-pad*2,2*devicePixelRatio);
+      // reflection sa baba
+      ax.globalAlpha=0.08;
+      ax.fillStyle='#3FBFAE';
+      ax.fillRect(pad,midY+amp+H*0.06,W-pad*2,amp*0.5);
+      ax.globalAlpha=1;
+      return;
+    }
+
+    // ===== BARS: steady spectrum =====
+    const step=(W-pad*2)/NBARS, bw=step*0.72;
+    const baseY=H*0.78, maxH=H*0.55;
+
+    // kunin yung frequency data (bass sa kaliwa, treble sa kanan)
+    let vals=new Float32Array(NBARS);
+    if(playing){
+      const n=analyser.frequencyBinCount, fd=new Uint8Array(n);
+      analyser.getByteFrequencyData(fd);
+      for(let b=0;b<NBARS;b++){
+        const s=Math.floor(Math.pow(b/NBARS,2)*n*.72);
+        const e=Math.max(s+1,Math.floor(Math.pow((b+1)/NBARS,2)*n*.72));
+        let sum=0;for(let k=s;k<e;k++)sum+=fd[k];
+        vals[b]=(sum/(e-s))/255;
+      }
+    }else{
+      for(let b=0;b<NBARS;b++)
+        vals[b]=0.10+0.08*Math.abs(Math.sin(b*0.5+t*1.2))+energy*0.10;
+    }
+    // smoothing: mabilis umakyat, dahan-dahan bumaba (parang totoong analyzer)
+    for(let b=0;b<NBARS;b++){
+      smooth[b]= vals[b]>smooth[b] ? vals[b] : smooth[b]*0.90+vals[b]*0.10;
+    }
+
+    for(let b=0;b<NBARS;b++){
+      const v=smooth[b];
+      const h=Math.max(3*devicePixelRatio, v*maxH);
+      const x=pad+b*step;
+      // gradient sa loob ng bar: teal sa baba, nag-iiba pataas depende sa taas
+      const g=ax.createLinearGradient(0,baseY,0,baseY-h);
+      g.addColorStop(0,'#2E8C7E');
+      if(v<0.45){ g.addColorStop(1,'#3FBFAE'); }
+      else if(v<0.68){ g.addColorStop(.6,'#3FBFAE'); g.addColorStop(1,'#D9A441'); }
+      else if(v<0.85){ g.addColorStop(.45,'#3FBFAE'); g.addColorStop(.78,'#D9A441'); g.addColorStop(1,'#E2703A'); }
+      else { g.addColorStop(.4,'#3FBFAE'); g.addColorStop(.7,'#D9A441'); g.addColorStop(.9,'#E2703A'); g.addColorStop(1,'#E14B4B'); }
+      ax.globalAlpha= playing?0.8:0.32;
+      ax.fillStyle=g;
+      ax.fillRect(x,baseY-h,bw,h);
+      // bass glow: unang ~9 bars (bass region), pag malakas may init sa ilalim
+      if(playing&&b<9&&v>0.6){
+        ax.globalAlpha=0.5*v;
+        ax.fillStyle='#E2703A';
+        ax.fillRect(x,baseY+3*devicePixelRatio,bw,8*devicePixelRatio*v);
+      }
+      // reflection
+      ax.globalAlpha= playing?0.12:0.05;
+      ax.fillStyle='#3FBFAE';
+      ax.fillRect(x,baseY+6*devicePixelRatio,bw,h*0.30);
+    }
+    ax.globalAlpha=1;
+    // baseline hairline
+    ax.fillStyle='rgba(63,191,174,.20)';
+    ax.fillRect(pad,baseY+1,W-pad*2,1.5*devicePixelRatio);
+  })();
+}
+</script>
+</body>
+</html>
