@@ -10,11 +10,11 @@
   addEventListener("pointermove", (e) => { if (!drag) return; const d = e.clientX - drag.x; moved = Math.max(moved, Math.abs(d)); a = Math.max(-32, Math.min(32, drag.a - d * 0.16)); go(); });
   for (const n of ["pointerup", "pointercancel"]) addEventListener(n, () => { if (drag) { drag = null; go(); } });
   // questions: the answer whose words fit best, only from approved facts
-  const A = [[["who", "dennis", "about", "background", "yourself", "experience"], "Dennis is a self-taught digital creator and web developer in Toronto. He studied Advertising and Public Relations and worked more than ten years in customer service."],
+  const A = [[["who", "dennis", "about", "background", "yourself", "experience"], "Dennis is a self-taught digital creator and web developer in Toronto. He studied Advertising and Public Relations and worked seven years in customer support."],
     [["do", "service", "services", "offer", "help", "hire", "skills", "skill"], "He does three things in one hire: Meta ads and growth marketing, AI video and music, and websites."],
     [["fair", "appliance", "repair", "website", "websites", "site", "web"], "FAIR is his family’s appliance repair business. He runs its website, keeps the booking calendar working and makes its video ads."],
     [["music", "song", "songs", "moodtomusik", "opm", "sing"], "MoodtoMusik is his original Filipino music. He writes and produces the songs and builds the launch pages and lyric videos."],
-    [["roundbeats", "fliptop", "channel", "youtube", "views", "rap", "beats"], "RoundBeats PH is his FlipTop and Filipino hip-hop channel. It passed 19,000 organic views and 514 subscribers in its first three weeks."],
+    [["roundbeats", "fliptop", "channel", "youtube", "views", "rap", "beats"], "RoundBeats PH is his FlipTop and Filipino hip-hop channel. It has 23K followers on Facebook and 2.15K subscribers on YouTube."],
     [["ads", "ad", "meta", "facebook", "marketing", "campaign"], "He sets up Meta ad campaigns, tests the creative, connects the Pixel and reads the results."],
     [["video", "videos", "editor", "studio", "edit", "ai", "reel", "reels"], "He directs AI video tools and edits the result into reels and ads. The two FAIR ads on this page were made that way. He also built MoodtoMusik Studio, a video editor that runs in the browser."],
     [["eq", "tool", "tools", "free", "app"], "EQ Studio is a free tool he built. Drop in a song, compare EQs and download the version you like. The link is in the work section."],
