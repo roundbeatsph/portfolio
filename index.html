@@ -1,62 +1,147 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dennis Rosales | Marketing, AI content and websites in Toronto</title>
-<meta name="description" content="Dennis Rosales does growth marketing, AI content and websites, in one hire. Based in Toronto.">
-<meta name="theme-color" content="#ff5a00">
-<link rel="canonical" href="https://dennisrosales.com/">
-<link rel="icon" href="assets/badge.webp" type="image/webp">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://dennisrosales.com/">
-<meta property="og:title" content="Dennis Rosales | Marketing, AI content and websites">
-<meta property="og:description" content="Growth marketing, AI content and websites, in one hire. Based in Toronto.">
-<meta property="og:image" content="https://dennisrosales.com/preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/dennis.webp" as="image">
-<link rel="stylesheet" href="kit/motion.css">
-<link rel="stylesheet" href="site.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<nav data-m="rail" data-name="DR" data-title="Dennis Rosales" aria-label="Main"><a href="#top" data-i="home">Home</a><a href="#do" data-i="user">What I do</a><a href="#work" data-i="grid">Work</a><a href="#ads" data-i="chat">Video ads</a><a href="#contact" data-i="mail">Contact</a></nav>
-<main id="main" tabindex="-1">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Dennis Rosales | Marketing, AI content and websites in Toronto</title>
+<meta name="description" content="Video ads, websites and working tools, made by one person in Toronto. See each project, how it works and what I can do for you.">
+<meta name="theme-color" content="#ff5a00"><link rel="canonical" href="https://dennisrosales.com/"><link rel="icon" href="assets/badge.webp" type="image/webp">
+<meta property="og:type" content="website"><meta property="og:url" content="https://dennisrosales.com/"><meta property="og:title" content="Dennis Rosales | Marketing, AI content and websites"><meta property="og:description" content="Video ads, websites and working tools, made by one person in Toronto."><meta property="og:image" content="https://dennisrosales.com/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Anton;src:url(fonts/anton.woff2) format("woff2");font-display:swap}@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--o:#ff5a00;--k:#14100d;--p:#fff7f0;--s:#f4e3d5;color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px}
+body{margin:0;background:var(--p);color:var(--k);font:17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,6vw,76px)}h3{font-size:clamp(32px,4vw,52px)}p{margin:0}
+a{color:inherit;text-underline-offset:4px}.w{max-width:1240px;margin:0 auto;padding-inline:clamp(18px,4vw,40px)}
+video,img{display:block;max-width:100%}button,.btn{font:800 17px/1.2 Archivo,Arial,sans-serif;min-height:48px;border-radius:999px;border:0;padding:14px 24px;cursor:pointer;background:var(--k);color:#fff;text-decoration:none;display:inline-block}
+.btn.l{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--k)}
+.ink{background:var(--k);color:#fff}.or{background:var(--o)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--o)}nav .w{display:flex;align-items:center;gap:24px;min-height:64px}
+nav b{font:400 24px Anton,Impact,sans-serif;margin-right:auto;white-space:nowrap}nav a{font-weight:800;text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+#ad{background:var(--o)}#ad .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:18px 48px;min-height:min(780px,calc(100vh - 64px))}
+#ad h1{font-size:clamp(40px,min(6.2vw,11.5vh),92px);line-height:1.06;min-height:4.24em;display:flex;align-items:flex-end}#ad #sub{font-size:clamp(18px,1.6vw,22px);font-weight:600;margin:20px 0 26px;max-width:32em;min-height:4.7em}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+#stage{position:relative;aspect-ratio:1;border-radius:28px;overflow:hidden;background:var(--k)}#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}#stage video.on{opacity:1}#stage video.fit{object-fit:contain}
+#bars{display:flex;gap:6px;margin-top:14px}#bars button{flex:1;min-height:44px;padding:0;background:none;border-radius:6px}#bars i{display:block;height:6px;border-radius:9px;background:#14100d44;overflow:hidden}#bars i::after{content:"";display:block;height:100%;width:var(--v,0%);background:var(--k)}
+#pp{background:none;color:var(--k);padding:0 4px;min-height:44px;flex:none!important;width:74px;text-align:left}
+@media(max-width:800px){nav a:not(:last-child){display:none}#ad .w{grid-template-columns:minmax(0,1fr);padding-top:8px}#ad .r{order:-1}#stage{aspect-ratio:5/4}#ad h1{font-size:clamp(36px,10.5vw,64px);min-height:3.18em;align-items:flex-start}#ad #sub{min-height:4.7em}}
+</style>
+<nav><div class="w"><b>Dennis Rosales</b><a href="#offer">What I do</a><a href="#work">Projects</a><a href="#denovix">DENOVIX</a><a href="#contact">Contact</a></div></nav>
+<header id="ad"><div class="w">
+<div><h1 id="line">Hi, I’m Dennis. I make people stop and look.</h1><p id="sub">Video ads, websites and working tools, made by one person in Toronto.</p>
+<div class="go"><a class="btn" href="#work">See the projects</a><a class="btn l" href="#contact">Contact me</a></div></div>
+<div class="r"><div id="stage"></div><div id="bars"></div></div>
+</div></header>
 
-<section id="top" class="hero bleed">
-<h1><span>Dennis</span> <span>Rosales</span></h1>
-<div class="me" id="me"><img src="assets/dennis.webp" width="1150" height="1270" alt="Dennis Rosales in a dark blazer and black T-shirt, looking at you" fetchpriority="high"><canvas aria-hidden="true"></canvas></div>
-<div class="say"><p class="big">Marketing, AI content and websites. <b>One hire.</b></p><p class="row"><a class="btn" href="#contact">Contact me</a><a class="btn line" href="#work">See my work</a></p></div>
-<p class="where">Based in Toronto. I direct AI tools, check the result by hand and fix what breaks.</p>
-</section>
+<style>
+#offer{padding-block:clamp(56px,8vw,110px)}#offer .t{display:grid;margin-top:36px}
+#offer .t div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:2px solid var(--k);align-items:baseline}
+#offer .t b{font:400 clamp(24px,2.4vw,32px)/1.12 Anton,Impact,sans-serif}#offer .t a{font-weight:800}
+@media(max-width:800px){#offer .t div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="offer"><div class="w"><h2>What I can do for you</h2><div class="t">
+<div><b>“People don’t know us.”</b><p>I write, make and edit short video ads and reels, then set up and test the Meta Ads that carry them.</p><a href="#ads">See the FAIR ads</a></div>
+<div><b>“Our website does nothing.”</b><p>I build a site with one clear next step: book, call, buy or sign up. I also set up Google Business Profile and Search Console.</p><a href="#fair">See FAIR</a></div>
+<div><b>“We answer the same things all day.”</b><p>I set up comment replies, booking alerts and member areas, so fewer things wait for a person.</p><a href="#skyteam">See SkyTeam</a></div>
+<div><b>“We still do this by hand.”</b><p>I build the small tool you are missing, such as a store register, a repair desk or a video editor.</p><a href="#pos">See the store register</a></div>
+<div><b>“We want to use AI, but how?”</b><p>I use AI tools every day. I direct them, test the result and fix what breaks before anyone sees it.</p><a href="#denovix">Meet DENOVIX</a></div>
+</div></div></section>
 
-<section id="do" data-m="story" class="bleed" aria-label="What I do"><ol><li data-shape="" data-img="assets/dennis.webp"><div><h2>Hi, I’m Dennis.</h2><p>I spent ten years in customer service, answering what people actually ask. I still build that way.</p></div></li><li data-shape="horn"><div><h2>Get found</h2><p>Meta ads, tested and measured, so your budget goes to what brings people in.</p></div></li><li data-shape="play"><div><h2>Get watched</h2><p>Reels and video ads made with AI, directed shot by shot and cut by hand.</p></div></li><li data-shape="music"><div><h2>Get remembered</h2><p>Original songs, written and produced from the first line to the release.</p></div></li><li data-shape="window"><div><h2>Get chosen</h2><p>Fast websites with one clear next step: call, book, listen or buy.</p></div></li></ol></section>
+<style>
+#work>.w{padding-block:0 24px}#work h2{margin-bottom:8px}
+.pj{padding-block:clamp(44px,6vw,84px)}.pj .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);align-items:center}
+.pj:nth-of-type(even) .m{order:-1}.pj:nth-of-type(even) .w{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.pj .st{font-weight:800;margin:10px 0 18px}.pj h4{font:800 17px/1.3 Archivo,Arial,sans-serif;margin:20px 0 4px}
+.how{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.how li{background:#14100d14;border-radius:10px;padding:8px 14px;font-weight:600;font-size:16px}.ink .how li{background:#ffffff1f}
+.get{margin-top:22px;padding:18px 20px;border-radius:16px;background:var(--o);color:var(--k);font-weight:600}.or .get{background:var(--k);color:#fff}.get b{display:block;font-weight:800}
+.ln{display:inline-block;margin-top:18px;font-weight:800;padding:8px 0}
+.m>video,.m>img{width:100%;border-radius:20px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sv{position:relative}.sv video{width:100%;border-radius:20px;aspect-ratio:9/16;object-fit:cover;background:#000}.sv.wide video{aspect-ratio:16/9}.sv button{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--k);padding:12px 18px;font-size:16px}
+.num{display:grid;gap:20px}.num div{font:400 clamp(72px,11vw,150px)/1 Anton,Impact,sans-serif}.num small{display:block;font:800 18px/1.4 Archivo,Arial,sans-serif;margin-top:4px}
+@media(max-width:800px){.pj .w,.pj:nth-of-type(even) .w{grid-template-columns:minmax(0,1fr)}.pj .m,.pj:nth-of-type(even) .m{order:-1}}
+</style>
+<main id="work"><div class="w"><h2>The projects, explained</h2><p>What each one is, how it works, and what the same skill can do for your business.</p></div><div id="list">
+<section class="pj " id="fair"><div class="w"><div><h3>FAIR website</h3><p class="st">Live. My family’s appliance repair business.</p><h4>What it is for</h4><p>A website where people in the GTA can find an appliance technician, check the services and book a visit.</p><h4>How it works</h4><ol class="how"><li>Customer finds FAIR</li><li>Picks a time</li><li>We get an email</li><li>Technician visits</li></ol><div class="get"><b>What I can do for you</b>A site that takes bookings while you work, plus the Google setup that helps people find it.</div><a class="ln" style="margin-right:24px" href="https://filipinoappliancerepair.ca">Visit FAIR</a><a class="ln" style="margin-right:24px" href="fair.html">Read the full story</a></div><div class="m"><img loading="lazy" src="m/fairsite.jpg" alt="FAIR home page with a phone number and a Book Online button"></div></div></section>
+<section class="pj ink" id="ads"><div class="w"><div><h3>FAIR video ads</h3><p class="st">Made with AI, using my own likeness.</p><h4>What it is for</h4><p>Short vertical ads for Facebook, Instagram and TikTok. A person talks straight to the customer about one problem.</p><h4>How it works</h4><ol class="how"><li>Hook and script</li><li>AI video and voice</li><li>Edit by hand</li><li>Ready to post</li></ol><div class="get"><b>What I can do for you</b>New ads to test without booking a crew, a studio or an actor.</div></div><div class="m"><div class="two"><div class="sv "><video muted="" loop="" playsinline="" preload="none" poster="m/fair1.jpg" src="m/fair1.mp4" aria-label="FAIR ad with Dennis in a living room"></video><button>Play with sound</button></div><div class="sv "><video muted="" loop="" playsinline="" preload="none" poster="m/fair2.jpg" src="m/fair2.mp4" aria-label="FAIR ad with Dennis in a laundry room"></video><button>Play with sound</button></div></div></div></div></section>
+<section class="pj " id="skyteam"><div class="w"><div><h3>SkyTeam Trading Hub</h3><p class="st">Live. Website and member area for a trading education community.</p><h4>What it is for</h4><p>New visitors watch an overview and register. Approved members sign in for lessons, checklists and a private journal. The team manages everyone in its own CRM.</p><h4>How it works</h4><ol class="how"><li>Visitor registers</li><li>Team approves</li><li>Code by email</li><li>Member signs in</li></ol><div class="get"><b>What I can do for you</b>A private area for your clients, students or staff, with no passwords to forget and no spreadsheet to chase.</div><a class="ln" style="margin-right:24px" href="https://skyteamtradinghub.com">Visit SkyTeam</a></div><div class="m"><video muted="" loop="" playsinline="" preload="none" poster="m/sky.jpg" src="m/sky.mp4" aria-label="SkyTeam home page"></video></div></div></section>
+<section class="pj or" id="pos"><div class="w"><div><h3>Multi-store register</h3><p class="st">Working version for Windows, tested here. Not in a store yet.</p><h4>What it is for</h4><p>A register for my brother, who has three stores. It sells, prints receipts, counts stock and shows reports for each store. The products in this video are samples.</p><h4>How it works</h4><ol class="how"><li>Import the item list</li><li>Scan or tap</li><li>Take payment</li><li>Stock goes down</li></ol><div class="get"><b>What I can do for you</b>A simple tool built around how your shop really works, not the other way around.</div></div><div class="m"><video muted="" loop="" playsinline="" preload="none" poster="m/pos.jpg" src="m/pos.mp4" aria-label="Store register ringing up a sale with sample products"></video></div></div></section>
+<section class="pj ink" id="roundbeats"><div class="w"><div><h3>RoundBeats PH</h3><p class="st">Live. My Filipino hip-hop channel.</p><h4>What it is for</h4><p>A channel for battle rap fans. I pick the moment, cut it, caption it, publish it and set up automatic comment replies.</p><h4>How it works</h4><ol class="how"><li>Pick the moment</li><li>Cut and caption</li><li>Post</li><li>Auto-reply</li></ol><div class="get"><b>What I can do for you</b>A steady flow of short videos for your page, and someone who reads the numbers after.</div><a class="ln" style="margin-right:24px" href="https://roundbeatsph.github.io/roundbeats-ph/">See the channel</a></div><div class="m"><div class="num"><div>19K+<small>organic views in the first 21 days</small></div><div>514<small>subscribers gained</small></div><div>9,260<small>views on one edit</small></div></div></div></div></section>
+<section class="pj " id="moodtomusik"><div class="w"><div><h3>MoodtoMusik</h3><p class="st">My original Filipino songs, with their videos and ads.</p><h4>What it is for</h4><p>I launched the song “Kape Lang Dapat” the way a brand launches a product: a page, a teaser, cover art, and Meta Ads tracked with the Meta Pixel.</p><h4>How it works</h4><ol class="how"><li>Song</li><li>Cover and teaser</li><li>Landing page</li><li>Ads and tracking</li></ol><div class="get"><b>What I can do for you</b>A full launch from one person: the idea, the visuals, the page and the ads.</div><a class="ln" style="margin-right:24px" href="https://moodtomusik.com">Listen at MoodtoMusik</a><a class="ln" style="margin-right:24px" href="moodtomusik-ads.html">Read the ads story</a></div><div class="m"><div class="two"><div class="sv "><video muted="" loop="" playsinline="" preload="none" poster="m/kape.jpg" src="m/kape.mp4" aria-label="Teaser for Kape Lang Dapat"></video><button>Play with sound</button></div><img loading="lazy" style="border-radius:20px;width:100%;height:100%;object-fit:cover" src="m/kapecover.jpg" alt="Cover art of Kape Lang Dapat"></div><div style="margin-top:14px"><div class="sv wide"><video muted="" loop="" playsinline="" preload="none" poster="m/tuloy.jpg" src="m/tuloy.mp4" aria-label="Lyric video for Tuloy-Tuloy"></video><button>Play with sound</button></div></div></div></div></section>
+<section class="pj or" id="studio"><div class="w"><div><h3>Music and video tools</h3><p class="st">EQ Studio is free to try. The lyric video editor is private.</p><h4>What it is for</h4><p>I needed tools for my own songs, so I built them. EQ Studio lets you hear a track with different sound settings. MoodtoMusik Studio makes lyric videos with words timed to the music. Both run in the browser.</p><h4>How it works</h4><ol class="how"><li>Drop in a song</li><li>Choose a look or sound</li><li>Preview</li><li>Download</li></ol><div class="get"><b>What I can do for you</b>When no app does quite what you need, I can make a small one that does.</div><a class="ln" style="margin-right:24px" href="tools/eq-studio.html">Try EQ Studio free</a></div><div class="m"><img loading="lazy" src="m/eq.jpg" alt="EQ Studio screen"></div></div></section>
+<section class="pj ink" style="padding-top:0;order:9"><div class="w" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start;padding-top:64px">
+<div><h3>Smart Terminal</h3><p class="st">Private beta for SkyTeam members</p><p>A chart screen that runs from my PC. It draws the levels a student is learning to read and can send an alert to a phone. Members only view it.</p><div class="get"><b>What I can do for you</b>Put live data on one clear screen, and tell your team when something needs a look.</div></div>
+<div><h3>RepairDesk</h3><p class="st">First version. Email and billing are not connected yet.</p><p>For property managers in Toronto. Residents report a repair, a manager assigns it, a contractor updates it, and the photos and invoices stay in one record.</p><div class="get"><b>What I can do for you</b>Turn a messy process of calls and texts into one list everyone can follow.</div></div></div></section>
+</div></main>
 
-<section id="work" data-m="swipe" aria-label="My work. Swipe or use the arrow keys."><ul><li data-bg="#ff5a00" data-ink="#0b0b0b" data-c="#ff5a00" data-word="FAIR"><div><h2>FAIR</h2><p>My family’s appliance repair business. I run the website, keep the booking calendar working and make its video ads.</p><a class="go" href="https://filipinoappliancerepair.ca">Visit FAIR</a></div><div class="art"><img src="assets/fair.webp" width="580" height="1000" alt="A FAIR video ad on a phone: Dennis holds up a FAIR card"></div></li><li data-bg="#0b0b0b" data-ink="#fff4ec" data-c="#0b0b0b" data-word="MUSIK"><div><h2>MoodtoMusik</h2><p>My original Filipino music. I write and produce the songs, then build the pages, ads and lyric videos around them.</p><a class="go" href="https://moodtomusik.com">Listen</a></div><div class="art"><img src="assets/kape-lang-dapat.webp" width="900" height="900" alt="Cover of the song Kape Lang Dapat: two cups of coffee in warm light"></div></li><li data-bg="#fff4ec" data-ink="#0b0b0b" data-c="#fff4ec" data-word="BEATS"><div><h2>RoundBeats PH</h2><p>My channel for FlipTop and Filipino hip-hop. In its first 21 days it passed 19,000 organic views and gained 514 subscribers.</p><a class="go" href="https://roundbeatsph.github.io/roundbeats-ph/">See the channel</a></div><div class="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Drawing of a microphone and sound bars"><rect x="20" y="230" width="18" height="60" rx="9" fill="#ff5a00"/><rect x="50" y="200" width="18" height="120" rx="9" fill="#ff5a00"/><rect x="80" y="155" width="18" height="210" rx="9" fill="#ff5a00"/><rect x="110" y="215" width="18" height="90" rx="9" fill="#ff5a00"/><rect x="140" y="175" width="18" height="170" rx="9" fill="#ff5a00"/><rect x="170" y="110" width="18" height="300" rx="9" fill="#ff5a00"/><rect x="200" y="190" width="18" height="140" rx="9" fill="#ff5a00"/><rect x="320" y="190" width="18" height="140" rx="9" fill="#ff5a00"/><rect x="350" y="120" width="18" height="280" rx="9" fill="#ff5a00"/><rect x="380" y="170" width="18" height="180" rx="9" fill="#ff5a00"/><rect x="410" y="210" width="18" height="100" rx="9" fill="#ff5a00"/><rect x="440" y="150" width="18" height="220" rx="9" fill="#ff5a00"/><rect x="470" y="200" width="18" height="120" rx="9" fill="#ff5a00"/><rect x="500" y="230" width="18" height="60" rx="9" fill="#ff5a00"/><g transform="rotate(18 260 260)"><rect x="196" y="52" width="128" height="170" rx="64" fill="#0b0b0b"/><path d="M196 110h128M196 138h128M196 166h128M238 54v166M282 54v166" stroke="#ff5a00" stroke-width="7"/><rect x="190" y="206" width="140" height="30" rx="10" fill="#ff5a00"/><path d="M212 236h96l-20 230a28 28 0 0 1-56 0z" fill="#0b0b0b"/><rect x="246" y="284" width="28" height="46" rx="12" fill="#ff5a00"/></g></svg></div></li><li data-bg="#2a1005" data-ink="#fff4ec" data-c="#7a2b00" data-word="STUDIO"><div><h2>EQ Studio</h2><p>A free tool I built for my own songs. Drop in a track, hear it through different EQs and download the one you like.</p><a class="go" href="tools/eq-studio.html">Try it free</a></div><div class="art"><img src="assets/eq-studio.webp" width="1280" height="800" alt="Screen of EQ Studio with its song library and sound bars"></div></li></ul></section>
+<style>
+#con{padding-block:clamp(56px,8vw,100px)}.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}.c3 video{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;margin-bottom:14px}.c3 b{font:400 28px Anton,Impact,sans-serif}
+@media(max-width:800px){.c3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<span id="concepts"></span><section id="con" class="or"><div class="w"><h2>What your page could feel like</h2><p>Three made-up businesses, to show the idea. Open one and play with it.</p>
+<div class="c3"><div><video muted loop playsinline preload="none" poster="m/shoes.jpg" src="m/shoes.mp4" aria-label="Shoe store page changing colour with each shoe"></video><b><a href="concepts/shoes.html">Footloop, a shoe store</a></b><p>One shoe fills the screen and the whole page changes with it. Good for a shop with a few strong products.</p></div>
+<div><video muted loop playsinline preload="none" poster="m/travel.jpg" src="m/travel.mp4" aria-label="Travel page moving between Palawan, Manila and Banaue"></video><b><a href="concepts/travel.html">Slow Boat, a travel company</a></b><p>The place itself sells the trip. Good for tours, resorts, venues and events.</p></div>
+<div><video muted loop playsinline preload="none" poster="m/washer.jpg" src="m/washer.mp4" aria-label="A 3D washing machine turning"></video><b><a href="concepts/washer.html">Rinsewell, an appliance brand</a></b><p>A machine you can turn and open in 3D. Good for products that are hard to explain in words.</p></div></div></div></section>
 
-<section class="nums bleed" aria-label="RoundBeats PH in numbers"><ul><li><b>19K+</b><span>organic views in 21 days</span></li><li><b>514</b><span>subscribers gained</span></li><li><b>9,260</b><span>views on one edit</span></li></ul><p>RoundBeats PH, my FlipTop and Filipino hip-hop channel.</p></section>
+<style>
+#denovix{background:#050914;color:#fff;padding-block:clamp(56px,8vw,110px)}#denovix .a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+#denovix h2{font-size:clamp(56px,9vw,128px)}#denovix .a>div>p{margin-top:18px;max-width:36em}#denovix .a video{width:100%;border-radius:24px}
+#denovix .b{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,5vw,70px);margin-top:64px;align-items:center}#denovix ol{margin:24px 0 0;padding:0;list-style:none;counter-reset:n}
+#denovix li{counter-increment:n;display:grid;grid-template-columns:54px minmax(0,1fr);padding:16px 0;border-top:1px solid #ffffff40}#denovix li::before{content:counter(n);font:400 34px/1 Anton,Impact,sans-serif;color:#5fe3ff}#denovix li b{display:block}
+@media(max-width:800px){#denovix .a,#denovix .b{grid-template-columns:minmax(0,1fr)}#denovix .a video{order:-1}}
+</style>
+<section id="denovix"><div class="w"><div class="a"><div><h2>DENOVIX</h2><p>She is the command center I am building at home, on my own computer. Claude and Codex are the brains. DENOVIX is where they work for me, with one memory, one set of tools and one voice.</p><p>I ask by voice or text. She gives the job to the right helper, and I approve the result.</p>
+<div class="get"><b>What this shows an employer</b>I can take a new AI tool, connect it to real work, test it, and explain it so that other people can use it.</div></div>
+<video muted loop playsinline preload="none" poster="m/robot.jpg" src="m/robot.mp4" aria-label="Screen recording of DENOVIX and her helpers changing colour as they talk"></video></div>
+<div class="b"><div class="sv"><video loop muted playsinline preload="none" poster="m/crew.jpg" src="m/crew.mp4" aria-label="DENOVIX explains how her crew works"></video><button>Play with sound</button></div>
+<div><h3>How a job moves</h3><ol><li><div><b>I say what I need</b>For example: “Make a website for my shop.”</div></li><li><div><b>She picks the helper</b>Mika for websites, Bugoy for video, Tala for songs, Trixie for posts, Sherlyn for facts.</div></li><li><div><b>They make it and check it</b>The work is reviewed before it comes back to me.</div></li><li><div><b>I decide</b>I choose, I correct, and nothing goes out until I say so.</div></li></ol></div></div></div></section>
 
-<section id="ads" class="wrap ads"><div><h2>That’s me in both ads.</h2><p class="lead">I made these for FAIR with AI, using my own likeness. Press play, they have sound.</p></div>
-<video controls playsinline preload="none" poster="media/ad1.webp" width="720" height="1280" aria-label="FAIR video ad in a living room"><source src="media/fair-ad-1.mp4" type="video/mp4"></video>
-<video controls playsinline preload="none" poster="media/ad2.webp" width="720" height="1280" aria-label="FAIR video ad in a laundry room"><source src="media/fair-ad-2.mp4" type="video/mp4"></video></section>
-
-<section id="concepts" class="bleed con"><div class="wrap"><h2>Concept sites</h2><p>I made up three businesses to show what a page can do for a real one. Open one and use it like a real site.</p>
-<ul><li><a href="concepts/shoes.html"><div class="th ph"><img src="assets/photo/sneaker.webp" width="1200" height="796" loading="lazy" alt="Blue canvas sneakers on a street, in front of a brick wall"></div><h3>Footloop</h3><p>An online shoe store. One shoe fills the screen. Change the colour and the whole page changes with it. A size finder tells you what fits, and the bag adds up the pairs and the delivery.</p><p class="fit"><b>Good for</b> a shop with a few strong products.</p><span class="open">Open Footloop</span></a></li>
-<li><a href="concepts/travel.html"><div class="th ph"><img src="assets/photo/boat.webp" width="1200" height="796" loading="lazy" alt="Two men in a small boat on calm water at sunset, with dark mountains behind them"></div><h3>Slow Boat</h3><p>A travel company. Swipe, and the next place opens in front of you. Then you pick a trip, a date and how many you are, and it works out the days and the price. You can save the plan to your calendar.</p><p class="fit"><b>Good for</b> tours, resorts, venues and events.</p><span class="open">Open Slow Boat</span></a></li>
-<li><a href="concepts/washer.html"><div class="th ph"><img src="assets/photo/launderette.webp" width="1200" height="796" loading="lazy" alt="Three steel washing machines with round glass doors in a launderette"></div><h3>Rinsewell</h3><p>An appliance brand. The washer builds itself in 3D, and you can turn it with your finger. A helper asks what is wrong and shows the first checks, step by step, before you call someone.</p><p class="fit"><b>Good for</b> products with parts, repairs and machines.</p><span class="open">Open Rinsewell</span></a></li></ul><p class="cred">Photos: Manki Kim, Xavier Smet and Andy Li, from Wikimedia Commons, free to use.</p></div></section>
-
-<section id="ask" class="wrap ask"><div class="badge"><div class="swing" id="swing"><div class="strap" aria-hidden="true"></div><div class="clip" aria-hidden="true"></div><button class="id" id="id" type="button" aria-pressed="false" aria-label="ID badge of Dennis Rosales. Press to turn it over."><span class="face"><img src="assets/badge.webp" width="468" height="492" alt="" draggable="false"><b>Dennis Rosales</b><span>Marketing, AI content, web</span></span><span class="face back"><b>dennisrosales.com</b><span>dentvph@gmail.com</span><span>(416) 771-4996</span><span>Toronto, Canada</span></span></button></div></div>
-<div><h2>Ask about my work</h2><div id="log" role="log" aria-live="polite" tabindex="0" aria-label="Answers"></div><div id="chips"></div><form id="askform"><label for="q">Your question</label><div><input id="q" maxlength="200" autocomplete="off"><button class="btn">Ask</button></div></form><p class="soft">Answers come from facts written on this page. Your question stays in your browser.</p></div></section>
-
-<section data-m="lamp" class="bleed" aria-label="Dennis, his music, his ads. Your project next."><ul><li><img src="assets/portrait.webp" alt="Dennis Rosales"></li><li><img src="assets/kape-lang-dapat.webp" alt="Kape Lang Dapat"></li><li><img src="assets/fair.webp" alt="A FAIR video ad"></li></ul><p>YOUR</p><p>PROJECT</p><p>NEXT</p></section>
-
-<section id="powered" class="bleed" aria-label="Powered by DENOVIX"><div class="wrap"><div class="stage"><i class="ring"></i><i class="ring"></i><i class="ring"></i><button type="button" class="hey" aria-label="Say hi to DENOVIX"><span class="dnx" aria-hidden="true"></span></button><span class="fly" aria-hidden="true"><i></i></span></div><div><h2>Powered by DENOVIX</h2><p class="lead">This is the command center I am building at home, on my own computer. Claude and Codex are the brains. DENOVIX is where they work for me, with one memory, one set of tools and one voice.</p><p class="lead">He helps me plan, make and check websites, songs and videos. I choose, I correct and I approve every result.</p><p class="soft">Tap him, he waves back.</p></div></div></section>
-
-<section id="contact" class="wrap"><h2>Tell me about your project</h2><div data-m="painter" data-mail="dentvph@gmail.com" data-title="Hi, I’m listening" data-hint="A website, ads, a video or a song" data-paint="#0b0b0b"></div><p class="reach"><a href="mailto:dentvph@gmail.com">dentvph@gmail.com</a><a href="tel:+14167714996">(416) 771-4996</a><a href="https://www.linkedin.com/in/dennis-rosales-b72a26239">LinkedIn</a><a href="Dennis-Rosales-Resume.pdf">Résumé</a></p></section>
-</main>
-<footer class="wrap"><p>© 2026 Dennis Rosales, Toronto. The concept sites are made-up businesses. <a href="#powered">Powered by DENOVIX</a></p></footer>
-<a id="dnxGo" href="#powered" aria-label="Powered by DENOVIX. Meet him."><span class="dnx" aria-hidden="true"></span><span class="t">Powered by<b>DENOVIX</b></span></a>
-<div data-m="orbit" data-label="Ways to reach me"><a href="mailto:dentvph@gmail.com" data-i="mail">Email</a><a href="tel:+14167714996" data-i="phone">Call</a><button type="button" data-i="copy" data-copy="dentvph@gmail.com">Copy email</button><a href="#work" data-i="grid">Work</a></div>
-<script src="kit/motion.js"></script><script src="photo.js"></script><script src="site.js"></script><script src="denovix.js"></script><script src="sfx.js"></script>
-</body></html>
+<style>
+#me{padding-block:clamp(56px,8vw,110px)}#me .f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:32px}#me .f b{display:block;font:400 26px/1.15 Anton,Impact,sans-serif;margin-bottom:6px}
+#contact{background:var(--o);overflow:hidden}#contact .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}#contact .x{padding-block:clamp(56px,8vw,110px)}#contact h2{font-size:clamp(56px,10vw,140px)}
+#contact dl{margin:28px 0 0;font-size:clamp(20px,2.2vw,28px);font-weight:800}#contact dd{margin:0;padding:8px 0;overflow-wrap:anywhere}#contact img{width:100%;align-self:end}footer{background:var(--k);color:#fff;padding:24px 0;font-size:15px}
+@media(max-width:800px){#me .f{grid-template-columns:repeat(2,minmax(0,1fr))}#contact .w{grid-template-columns:minmax(0,1fr)}#contact .x{padding-bottom:0}}@media(max-width:460px){#me .f{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="me"><div class="w"><h2>Who you would be hiring</h2><div class="f">
+<div><b>Trained in advertising</b><p>Degree in Advertising and Public Relations, Polytechnic University of the Philippines.</p></div>
+<div><b>Used to real customers</b><p>7 years in phone, email and chat support at TELUS International, C3 and Sutherland Global.</p></div>
+<div><b>Careful with details</b><p>I set up machines and check finished parts at Flexmaster in Richmond Hill, since 2024.</p></div>
+<div><b>Two languages</b><p>I work in English and Tagalog.</p></div></div></div></section>
+<section id="contact"><div class="w"><div class="x"><h2>Let’s talk</h2><p style="font-weight:600;margin-top:16px;font-size:20px">Open to marketing, content and web roles in Toronto or remote, and to projects.</p>
+<dl><dd><a href="tel:+14167714996">(416) 771-4996</a></dd><dd><a href="mailto:dentvph@gmail.com">dentvph@gmail.com</a></dd><dd><a href="https://www.linkedin.com/in/dennis-rosales-b72a26239">LinkedIn</a></dd><dd><a href="Dennis-Rosales-Resume.pdf">Résumé (PDF)</a></dd></dl></div>
+<img src="m/dennis.webp" alt="Dennis Rosales in a dark blazer" loading="lazy"></div></section>
+<footer><div class="w">Dennis Rosales, Toronto. The FAIR ads were made with AI using my own likeness. Travel photos: Manki Kim, Xavier Smet and Andy Li, Wikimedia Commons.</div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const v=(n,a,x='')=>`<video ${x} muted loop playsinline preload="none" poster="m/${n}.jpg" src="m/${n}.mp4" aria-label="${a}"></video>`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const A=[
+['fair1','Hi, I’m Dennis. I make people stop and look.','Video ads, websites and working tools, made by one person in Toronto.','50% 25%'],
+['shoes','Your website looks like everyone else’s.','I build pages people stop and play with, with one clear next step.','78% 50%'],
+['pos','Still counting stock on paper?','I build the simple tool your business is missing. This one runs a store.','100% 50%'],
+['kape','Nobody remembers a boring ad.','I write the hook, make the video, cut it by hand and run the ads.','50% 40%'],
+['travel','Sell the feeling first.','The page opens on the reason people buy. The button is one tap away.','50% 50%'],
+['robot','And yes, I built my own robot.','Her name is DENOVIX. She helps me plan, make and check the work.','50% 50%']];
+const D=6000;let i=0,t0=performance.now(),el=0,run=!calm;
+$('#stage').innerHTML=A.map(a=>v(a[0],a[1]).replace('preload="none"','preload="metadata"').replace('<video','<video style="object-position:'+a[3]+'"')).join('');
+$('#bars').innerHTML='<button id="pp"></button>'+A.map((a,k)=>`<button data-k="${k}" aria-label="Part ${k+1}: ${a[1]}"><i></i></button>`).join('');
+const S=$$('#stage video'),B=$$('#bars i');
+const play=x=>{const p=x.play();if(p)p.catch(()=>{})};
+const show=k=>{i=k;el=0;S.forEach((x,n)=>{x.classList.toggle('on',n===k);if(n===k&&run){try{x.currentTime=0}catch(e){}play(x)}else x.pause()});$('#line').textContent=A[k][1];$('#sub').textContent=A[k][2];B.forEach((b,n)=>b.style.setProperty('--v',n<k?'100%':'0%'))};
+const lab=()=>$('#pp').textContent=run?'Pause':'Play';
+$('#bars').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pp'){run=!run;lab();run?play(S[i]):S[i].pause()}else show(+b.dataset.k)};
+let seen=true;
+const tick=n=>{const d=Math.min(100,n-t0);t0=n;if(run&&seen&&!document.hidden){el+=d;B[i].style.setProperty('--v',Math.min(100,el/D*100)+'%');if(el>=D)show((i+1)%A.length)}requestAnimationFrame(tick)};
+lab();show(0);requestAnimationFrame(tick);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(!seen)S[i].pause();else if(run)play(S[i])}).observe($('#stage'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{const x=e.target;if(e.isIntersecting){if(!calm&&!x.dataset.off)play(x)}else{x.pause();if(!x.muted){x.muted=true;const b=x.parentElement.querySelector('button');if(b)b.textContent='Play with sound'}}}),{threshold:.35});
+const all=$$('main video,#con video,#denovix video');all.forEach(x=>io.observe(x));
+document.addEventListener('click',e=>{const b=e.target.closest('.sv button');if(!b)return;const x=$('video',b.parentElement);
+ if(!x.muted){x.muted=true;x.pause();x.dataset.off=1;b.textContent='Play with sound';return}
+ $$('.sv video').forEach(o=>{if(o!==x&&!o.muted){o.muted=true;$('button',o.parentElement).textContent='Play with sound'}});
+ delete x.dataset.off;x.currentTime=0;x.muted=false;play(x);b.textContent='Stop'});
+}
+</script></body></html>
